@@ -1,0 +1,91 @@
+apiVersion: infra.k8smgmt.io/v3
+kind: Cluster
+metadata:
+  name: kamals-cluster
+  project: kamals-tb
+spec:
+  blueprintConfig:
+    name: minimal
+    version: 5.0.0
+  cloudCredentials: my-creds
+  config:
+    accessConfig:
+      authenticationMode: API_AND_CONFIG_MAP
+      bootstrapClusterCreatorAdminPermissions: true
+    addons:
+    - name: coredns
+      version: v1.14.7-eksbuild.42
+    - name: vpc-cni
+      version: v1.23.3-eksbuild.2
+    - name: kube-proxy
+      version: v1.36.0-eksbuild.71
+    - name: aws-ebs-csi-driver
+      version: latest
+    addonsConfig: {}
+    autoModeConfig: {}
+    autoZonalShiftConfig: {}
+    deleteProtection:
+      enabled: false
+    managedNodeGroups:
+    - amiFamily: AmazonLinux2023
+      desiredCapacity: 1
+      instanceTypes:
+      - t3.large
+      maxSize: 2
+      minSize: 0
+      name: ng2
+      tags:
+        email: kamal.pratik@rafay.co
+        env: dev
+      version: "1.36"
+      volumeSize: 80
+      volumeType: gp3
+    - amiFamily: Bottlerocket
+      desiredCapacity: 1
+      iam:
+        withAddonPolicies:
+          autoScaler: true
+          imageBuilder: true
+      instanceType: t3.xlarge
+      maxSize: 3
+      minSize: 0
+      name: ng-fix
+      tags:
+        email: kamal.pratik@rafay.co
+        env: dev
+      version: "1.36"
+      volumeSize: 80
+      volumeType: gp2
+    - amiFamily: AmazonLinux2023
+      desiredCapacity: 1
+      instanceTypes:
+      - t3.large
+      maxSize: 2
+      minSize: 0
+      name: ng1
+      tags:
+        email: kamal.pratik@rafay.co
+        env: dev
+      version: "1.36"
+      volumeSize: 80
+      volumeType: gp3
+    metadata:
+      name: kamals-cluster
+      region: us-west-2
+      tags:
+        email: kamal.pratik@rafay.co
+        env: dev
+      version: "1.36"
+    network:
+      cni:
+        name: aws-cni
+    vpc:
+      cidr: 192.168.0.0/16
+      clusterEndpoints:
+        privateAccess: true
+        publicAccess: false
+      nat:
+        gateway: Single
+    zonalShiftConfig: {}
+  proxyConfig: {}
+  type: aws-eks

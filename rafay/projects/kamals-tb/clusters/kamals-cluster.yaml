@@ -40,22 +40,6 @@ spec:
       version: "1.36"
       volumeSize: 80
       volumeType: gp3
-    - amiFamily: Bottlerocket
-      desiredCapacity: 1
-      iam:
-        withAddonPolicies:
-          autoScaler: true
-          imageBuilder: true
-      instanceType: t3.xlarge
-      maxSize: 3
-      minSize: 0
-      name: ng-fix
-      tags:
-        email: kamal.pratik@rafay.co
-        env: dev
-      version: "1.36"
-      volumeSize: 80
-      volumeType: gp2
     - amiFamily: AmazonLinux2023
       desiredCapacity: 1
       instanceTypes:
@@ -69,6 +53,21 @@ spec:
       version: "1.36"
       volumeSize: 80
       volumeType: gp3
+    - amiFamily: Bottlerocket
+      desiredCapacity: 1
+      iam:
+        withAddonPolicies:
+          autoScaler: true
+          imageBuilder: true
+      instanceType: t3.xlarge
+      maxSize: 5
+      name: ng-fix
+      tags:
+        email: kamal.pratik@rafay.co
+        env: dev
+      version: "1.36"
+      volumeSize: 80
+      volumeType: gp2
     metadata:
       name: kamals-cluster
       region: us-west-2
